@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, AnimatePresence } from "framer-motion";
 import prismLogo from "@/assets/prism-logo.png";
 
@@ -22,20 +24,20 @@ const LoadingScreen = ({ isLoading }: LoadingScreenProps) => {
             className="flex flex-col items-center gap-4"
           >
             <motion.img
-              src={prismLogo}
+              src={prismLogo.src}
               alt="Prism"
               className="w-20 h-20 invert dark:invert-0"
-              animate={{ 
+              animate={{
                 scale: [1, 1.1, 1],
                 opacity: [1, 0.7, 1]
               }}
-              transition={{ 
-                duration: 1.5, 
+              transition={{
+                duration: 1.5,
                 repeat: Infinity,
                 ease: "easeInOut"
               }}
             />
-            <motion.span 
+            <motion.span
               className="text-background font-bold text-2xl tracking-tight"
               animate={{ opacity: [0.5, 1, 0.5] }}
               transition={{ duration: 1.5, repeat: Infinity }}

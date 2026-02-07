@@ -1,0 +1,16 @@
+{
+    "navbar": {
+        "login": "Login",
+        "products": "Products",
+        "pricing": "Pricing"
+    },
+    "hero": {
+        "title": "Sell Global. Earn Local.",
+        "subtitle": "The first Link-in-Bio that speaks every language.",
+        "cta": "Start Selling Free"
+    },
+    "dashboard": {
+        "welcome": "Welcome back",
+        "revenue": "Total Revenue"
+    }
+}

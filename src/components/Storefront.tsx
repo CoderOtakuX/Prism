@@ -1,3 +1,5 @@
+"use client";
+
 import { motion } from "framer-motion";
 import { mockProducts } from "@/lib/products";
 import { Country } from "@/lib/countries";
@@ -12,7 +14,7 @@ const Storefront = ({ country }: StorefrontProps) => {
     <section id="products-grid" className="py-20 px-4 md:px-8 bg-secondary/50">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <motion.div 
+        <motion.div
           className="text-center mb-16 space-y-4"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -26,7 +28,7 @@ const Storefront = ({ country }: StorefrontProps) => {
             Shop the Collection
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Prices automatically adjusted for your region. 
+            Prices automatically adjusted for your region.
             {country.pppFactor < 1 && (
               <span className="text-accent font-medium"> Fair pricing active for {country.name}!</span>
             )}
@@ -36,17 +38,17 @@ const Storefront = ({ country }: StorefrontProps) => {
         {/* Product Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {mockProducts.map((product, index) => (
-            <ProductCard 
-              key={product.id} 
-              product={product} 
-              country={country} 
+            <ProductCard
+              key={product.id}
+              product={product}
+              country={country}
               index={index}
             />
           ))}
         </div>
 
         {/* CTA */}
-        <motion.div 
+        <motion.div
           className="mt-16 text-center"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

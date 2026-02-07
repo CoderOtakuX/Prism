@@ -1,0 +1,16 @@
+{
+    "navbar": {
+        "login": "Acceder",
+        "products": "Productos",
+        "pricing": "Precios"
+    },
+    "hero": {
+        "title": "Vende Globalmente. Gana Localmente.",
+        "subtitle": "El primer Link-in-Bio que habla todos los idiomas.",
+        "cta": "Empieza Gratis"
+    },
+    "dashboard": {
+        "welcome": "Bienvenido",
+        "revenue": "Ingresos Totales"
+    }
+}

@@ -1,6 +1,8 @@
+"use client";
+
 import { ShoppingCart, Palette, Video, BookOpen, Package, Layout, FileText } from "lucide-react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 import { Product } from "@/lib/products";
 import { Country, calculateLocalPrice } from "@/lib/countries";
 
@@ -39,7 +41,7 @@ const categoryStyles: Record<string, { gradient: string; icon: React.ElementType
 
 const ProductCard = ({ product, country, index }: ProductCardProps) => {
   const { original, local, hasPPP } = calculateLocalPrice(product.priceUSD, country);
-  
+
   const style = categoryStyles[product.category] || categoryStyles.Design;
   const IconComponent = style.icon;
 
@@ -50,27 +52,27 @@ const ProductCard = ({ product, country, index }: ProductCardProps) => {
   ];
 
   return (
-    <motion.div 
+    <motion.div
       className="card-brutal overflow-hidden group"
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ 
-        duration: 0.5, 
+      transition={{
+        duration: 0.5,
         delay: index * 0.1,
         ease: [0.25, 0.46, 0.45, 0.94]
       }}
       whileHover={{ y: -8 }}
     >
-      <Link to={`/product/${product.id}`}>
+      <Link href={`/product/${product.id}`}>
         {/* Premium Gradient Cover with Icon */}
         <div className={`aspect-[4/3] relative overflow-hidden ${style.gradient}`}>
           {/* Mesh gradient overlay */}
-          <div 
+          <div
             className="absolute inset-0"
             style={{ background: meshOverlays[index % meshOverlays.length] }}
           />
-          
+
           {/* Subtle noise texture */}
           <div className="absolute inset-0 opacity-20" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
@@ -80,7 +82,7 @@ const ProductCard = ({ product, country, index }: ProductCardProps) => {
           <div className="absolute inset-0 flex items-center justify-center">
             <IconComponent className="w-16 h-16 text-white/80" strokeWidth={1.5} />
           </div>
-          
+
           {/* Category Badge */}
           <div className="absolute top-4 left-4 z-10">
             <span className="bg-background/90 backdrop-blur-sm text-foreground text-xs font-semibold px-3 py-1 rounded-full">
@@ -101,7 +103,7 @@ const ProductCard = ({ product, country, index }: ProductCardProps) => {
 
       {/* Content */}
       <div className="p-6 space-y-4">
-        <Link to={`/product/${product.id}`}>
+        <Link href={`/product/${product.id}`}>
           <h3 className="font-bold text-lg mb-1 group-hover:text-primary transition-colors">
             {product.title}
           </h3>
@@ -118,9 +120,9 @@ const ProductCard = ({ product, country, index }: ProductCardProps) => {
             )}
             <p className="price-local">{local}</p>
           </div>
-          
-          <Link 
-            to={`/product/${product.id}`}
+
+          <Link
+            href={`/product/${product.id}`}
             className="w-12 h-12 bg-primary text-primary-foreground rounded-xl flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
           >
             <ShoppingCart className="w-5 h-5" />

@@ -1,12 +1,16 @@
+"use client";
+
 import { Globe, ArrowRightLeft, Bell, Zap, ChevronDown } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 import { Country } from "@/lib/countries";
 
 interface HeroProps {
   country: Country;
+  dict?: any;
+  lang?: string;
 }
 
-const Hero = ({ country }: HeroProps) => {
+const Hero = ({ country, dict, lang }: HeroProps) => {
   const { translations } = country;
 
   const containerVariants: Variants = {
@@ -53,41 +57,41 @@ const Hero = ({ country }: HeroProps) => {
       <div className="max-w-7xl mx-auto">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Left Side - Copy */}
-          <motion.div 
+          <motion.div
             className="space-y-8"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
             key={country.code} // Re-animate on country change
           >
-            <motion.div 
+            <motion.div
               variants={itemVariants}
               className="inline-flex items-center gap-2 bg-secondary rounded-full px-4 py-2"
             >
               <div className="w-2 h-2 bg-accent rounded-full animate-pulse-soft" />
               <span className="text-sm font-medium">Now supporting 150+ countries</span>
             </motion.div>
-            
-            <motion.h1 
+
+            <motion.h1
               variants={itemVariants}
               className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.9] tracking-tight"
             >
-              {translations.heroHeadline1}
+              {dict?.title || 'Sell Globally.'}
               <br />
-              <span className="text-primary">{translations.heroHeadline2}</span>
+              <span className="text-primary">{dict?.title?.split('.')[1]?.trim() || 'Earn Locally.'}</span>
             </motion.h1>
-            
-            <motion.p 
+
+            <motion.p
               variants={itemVariants}
               className="text-xl md:text-2xl text-muted-foreground max-w-lg leading-relaxed"
             >
-              {translations.heroSubtext}
+              {dict?.subtitle || 'The first Link-in-Bio that speaks every language.'}
               <span className="text-foreground font-medium"> Fair pricing for fans worldwide.</span>
             </motion.p>
 
             {/* Translation Badge */}
             {translations.translatedBy && (
-              <motion.div 
+              <motion.div
                 variants={itemVariants}
                 className="inline-flex items-center gap-2 bg-accent/10 text-accent rounded-full px-4 py-2 text-sm font-medium"
               >
@@ -95,15 +99,15 @@ const Hero = ({ country }: HeroProps) => {
                 {translations.translatedBy}
               </motion.div>
             )}
-            
-            <motion.div 
+
+            <motion.div
               variants={itemVariants}
               className="flex flex-col sm:flex-row gap-4"
             >
               <button className="btn-primary text-lg">
-                {translations.ctaPrimary}
+                {dict?.cta || 'Start Selling Free'}
               </button>
-              <button 
+              <button
                 className="btn-outline text-lg"
                 onClick={() => {
                   document.getElementById('products-grid')?.scrollIntoView({ behavior: 'smooth' });
@@ -113,7 +117,7 @@ const Hero = ({ country }: HeroProps) => {
               </button>
             </motion.div>
 
-            <motion.div 
+            <motion.div
               variants={itemVariants}
               className="flex items-center gap-6 pt-4"
             >
@@ -134,14 +138,14 @@ const Hero = ({ country }: HeroProps) => {
           </motion.div>
 
           {/* Right Side - Bento Grid */}
-          <motion.div 
+          <motion.div
             className="grid grid-cols-2 gap-5"
             variants={containerVariants}
             initial="hidden"
             animate="visible"
           >
             {/* Card 1 - Map */}
-            <motion.div 
+            <motion.div
               variants={cardVariants}
               className="bento-card bg-primary text-primary-foreground"
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
@@ -152,7 +156,7 @@ const Hero = ({ country }: HeroProps) => {
             </motion.div>
 
             {/* Card 2 - Currency Exchange */}
-            <motion.div 
+            <motion.div
               variants={cardVariants}
               className="bento-card"
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
@@ -167,7 +171,7 @@ const Hero = ({ country }: HeroProps) => {
             </motion.div>
 
             {/* Card 3 - Payout Notification (Wide) */}
-            <motion.div 
+            <motion.div
               variants={cardVariants}
               className="bento-card col-span-2 bg-accent text-accent-foreground"
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
@@ -185,7 +189,7 @@ const Hero = ({ country }: HeroProps) => {
             </motion.div>
 
             {/* Card 4 - Stats */}
-            <motion.div 
+            <motion.div
               variants={cardVariants}
               className="bento-card col-span-2 bg-secondary"
               whileHover={{ y: -8, transition: { duration: 0.2 } }}
@@ -211,7 +215,7 @@ const Hero = ({ country }: HeroProps) => {
       </div>
 
       {/* Scroll Indicator */}
-      <motion.div 
+      <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

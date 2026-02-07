@@ -1,0 +1,16 @@
+{
+    "navbar": {
+        "login": "ログイン",
+        "products": "製品",
+        "pricing": "価格"
+    },
+    "hero": {
+        "title": "グローバルに販売。ローカルで収益。",
+        "subtitle": "あらゆる言語を話す世界初のLink-in-Bio。",
+        "cta": "無料で開始"
+    },
+    "dashboard": {
+        "welcome": "お帰りなさい",
+        "revenue": "総収益"
+    }
+}
