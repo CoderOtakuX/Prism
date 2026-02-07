@@ -1,9 +1,6 @@
-<img width="1839" height="725" alt="image" src="https://github.com/user-attachments/assets/87178c7b-603f-4e4f-a4fc-3b1e13685f31" />
 # 💎 Prism: The Self-Localizing Global Store
 
 <img width="800" height="377" alt="image" src="https://github.com/user-attachments/assets/439f001f-2ae2-4d8c-8402-344286c0da08" />
-
-
 
 > A "Link-in-Bio" store that automatically adapts its **Language** and **Price** based on where the visitor is coming from. No manual JSON files. No hardcoded currencies.
 
@@ -18,9 +15,7 @@
 
 | Landing Page (US View) | Landing Page (India View) |
 |:---:|:---:|
-| ![US Screenshot](<img width="1839" height="725" alt="image" src="https://github.com/user-attachments/assets/d9a0410e-e9a6-485c-95a6-d16b9b9e2ced" />
-) | ![India Screenshot](<img width="800" height="380" alt="image" src="https://github.com/user-attachments/assets/968b310b-ba97-4c5a-b917-8110ec71a4cd" />
-) |
+| <img src="https://github.com/user-attachments/assets/d9a0410e-e9a6-485c-95a6-d16b9b9e2ced" width="100%" alt="US Screenshot"> | <img src="https://github.com/user-attachments/assets/968b310b-ba97-4c5a-b917-8110ec71a4cd" width="100%" alt="India Screenshot"> |
 
 ---
 
@@ -54,19 +49,23 @@ Follow these steps to run Prism locally.
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/your-username/prism-store.git](https://github.com/your-username/prism-store.git)
+git clone https://github.com/your-username/prism-store.git
 cd prism-store
-2. Install Dependencies
-Bash
+```
+
+### 2. Install Dependencies
+```bash
 npm install
 # or
 yarn install
 # or
 pnpm install
-3. Environment Variables
-Create a .env.local file in the root directory and add the following keys:
+```
 
-Code snippet
+### 3. Environment Variables
+Create a `.env.local` file in the root directory and add the following keys:
+
+```env
 # Supabase Configuration
 NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
 NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
@@ -76,37 +75,60 @@ LINGO_API_KEY=your_lingo_api_key
 
 # App Config
 NEXT_PUBLIC_BASE_URL=http://localhost:3000
-4. Run the Development Server
-Bash
+```
+
+### 4. Run the Development Server
+```bash
 npm run dev
+```
+
 Open http://localhost:3000 with your browser to see the result.
 
-🧩 How It Works
-Middleware Interception: When a request comes in, Next.js Middleware detects the user's geo location (provided by Vercel).
+---
 
-Context Injection: The app determines the correct locale and currency factor based on the country code.
+## 🧩 How It Works
 
-Lingo.dev Generation: Instead of looking up a static string in a JSON file, the text is passed through the Lingo SDK to ensure context-aware translation.
+**Middleware Interception**  
+When a request comes in, Next.js Middleware detects the user's geo location (provided by Vercel).
 
-Dynamic Rendering: The page renders server-side with the correct language and adjusted price visible immediately.
+**Context Injection**  
+The app determines the correct locale and currency factor based on the country code.
 
-🤝 Contributing
-Contributions are welcome! If you have ideas for more "Auto-Magic" features:
+**Lingo.dev Generation**  
+Instead of looking up a static string in a JSON file, the text is passed through the Lingo SDK to ensure context-aware translation.
 
-Fork the Project
+**Dynamic Rendering**  
+The page renders server-side with the correct language and adjusted price visible immediately.
 
-Create your Feature Branch (git checkout -b feature/AmazingFeature)
+---
 
-Commit your Changes (git commit -m 'Add some AmazingFeature')
+## 🤝 Contributing
 
-Push to the Branch (git push origin feature/AmazingFeature)
+Contributions are welcome! If you have ideas for more **Auto-Magic** features:
 
-Open a Pull Request
+1. Fork the Project  
+2. Create your Feature Branch  
+   ```bash
+   git checkout -b feature/AmazingFeature
+   ```
+3. Commit your Changes  
+   ```bash
+   git commit -m "Add some AmazingFeature"
+   ```
+4. Push to the Branch  
+   ```bash
+   git push origin feature/AmazingFeature
+   ```
+5. Open a Pull Request
 
-📜 License
-Distributed under the MIT License. See LICENSE for more information.
+---
 
-🙏 Acknowledgments
-Huge thanks to the Lingo.dev team for the hackathon opportunity and the amazing SDK!
+## 📜 License
+Distributed under the MIT License. See `LICENSE` for more information.
 
-Supabase for making the backend seamless.
+---
+
+## 🙏 Acknowledgments
+- Huge thanks to the **Lingo.dev** team for the hackathon opportunity and the amazing SDK  
+- **Supabase** for making the backend seamless
+
