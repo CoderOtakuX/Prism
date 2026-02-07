@@ -14,6 +14,7 @@
 ## 🖼️ Screenshots
 
 <img width="800" height="425" alt="image" src="https://github.com/user-attachments/assets/e8585a08-c270-4019-833e-eda3d6a2480d" />
+<img width="800" height="380" alt="image" src="https://github.com/user-attachments/assets/4c1a7b6b-7547-458a-b246-b6d0fd121d6a" />
 
 ---
 
